@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+   <script src="https://unpkg.com/phosphor-icons"></script>
+  <link rel="icon" type="image/svg+xml" href="image/logo.png" />
+  <link rel="icon" type="image/x-icon" href="image/logo.png" />
+  <link rel="apple-touch-icon" href="image/logo.png" />
+ <meta name="theme-color" content="#1B5E20" />
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#0A0F1C',
+              'primary-dark': '#060B15',
+              'secondary': '#1B5E20',
+            'accent': '#2E7D32',
+               'electric': '#4CAF50',
+              'navy': '#1E293B',
+              'midnight': '#0F172A',
+              'slate': '#334155',
+              'azure': '#FFFF00',
+              'space-navy': '#0a0a2e',
+              'bock-institute': '#1B5E20',
+            },
+            fontFamily: {
+              'poppins': ['Poppins', 'sans-serif']
+            },
+            animation: {
+              'rotate360': 'rotate360 20s linear infinite',
+              'bounce-y': 'bounce-y 3s ease-in-out infinite alternate',
+              'shine': 'shine 800ms ease-out',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-blue': 'pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+            },
+            keyframes: {
+              rotate360: {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg)' }
+              },
+              'bounce-y': {
+                '0%': { transform: 'translateY(0)' },
+                '100%': { transform: 'translateY(-15px)' }
+              },
+              shine: {
+                '0%': { left: '-100%', opacity: '0' },
+                '50%': { opacity: '1' },
+                '100%': { left: '100%', opacity: '0' }
+              },
+              glow: {
+                '0%': { boxShadow: '0 0 20px rgba(27, 94, 32, 0.5)' },
+                '100%': { boxShadow: '0 0 30px rgba(76, 175, 80, 0.8)' }
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' }
+              },
+              'pulse-blue': {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.7' }
+              }
+            },
+            backgroundImage: {
+              'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+              'institute-cosmic': 'linear-gradient(135deg, #0F172A 0%, #1B5E20 50%, #0A0F1C 100%)'
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+     * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+a {
+  max-width: none;
+}
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body {
+      background: linear-gradient(135deg, #060B15 0%, #0F172A 25%, #1B5E20 50%, #0F172A 75%, #060B15 100%);
+      background-attachment: fixed;
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .btn-shine {
+      background: linear-gradient(45deg, #1B5E20, #2E7D32, #4CAF50);
+      border: 1px solid rgba(27, 94, 32, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shine:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(27, 94, 32, 0.6), transparent);
+      transition: all 800ms ease;
+    }
+
+    .btn-shine:hover:before {
+      left: 100%;
+    }
+
+    .btn-shine:hover {
+      background: linear-gradient(45deg, #2E7D32, #4CAF50, #1B5E20);
+      box-shadow: 0 0 30px rgba(27, 94, 32, 0.5);
+      transform: translateY(-2px);
+    }
+
+
+
+    .glass-effect {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(27, 94, 32, 0.2);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 20px rgba(27, 94, 32, 0.5);
+    }
+
+    .timeline-glow {
+      box-shadow: 0 0 20px rgba(27, 94, 32, 0.3);
+    }
+
+    /* Hide vertical scrollbar */
+    ::-webkit-scrollbar {
+      width: 0px;
+      background: transparent;
+    }
+
+    /* Scroll progress bar at top */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #1B5E20, #2E7D32, #4CAF50);
+      z-index: 9999;
+      transition: width 0.1s ease;
+      box-shadow: 0 0 10px rgba(27, 94, 32, 0.5);
+    }
+
+    /* Gallery Hover Effects */
+    .gallery-item {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(27, 94, 32, 0.2);
+    }
+
+    .gallery-item img {
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Staggered animation for gallery items */
+    .gallery-item:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .gallery-item:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .gallery-item:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .gallery-item:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    .gallery-item:nth-child(5) {
+      animation-delay: 0.5s;
+    }
+
+    .gallery-item:nth-child(6) {
+      animation-delay: 0.6s;
+    }
+
+    .gallery-item:nth-child(7) {
+      animation-delay: 0.7s;
+    }
+
+    .gallery-item:nth-child(8) {
+      animation-delay: 0.8s;
+    }
+
+    /* 3D Product Animation Styles */
+    .product-card {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+
+    .product-card:hover {
+      transform: rotateX(5deg) rotateY(5deg) scale(1.05);
+    }
+
+    .product-inner {
+      transform-style: preserve-3d;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    }
+
+    .product-card:hover .product-inner {
+      transform: translateZ(30px);
+    }
+
+    .product-icon {
+      transform: translateZ(50px);
+      transition: all 0.4s ease;
+    }
+
+    .product-card:hover .product-icon {
+      transform: translateZ(80px) rotateY(10deg);
+    }
+
+    .product-content {
+      transform: translateZ(20px);
+    }
+
+    @keyframes float3d {
+
+      0%,
+      100% {
+        transform: translateZ(0px) rotateX(0deg);
+      }
+
+      50% {
+        transform: translateZ(20px) rotateX(5deg);
+      }
+    }
+
+    .float-3d {
+      animation: float3d 4s ease-in-out infinite;
+    }
+
+    .glow-3d {
+      box-shadow:
+        0 0 20px rgba(59, 130, 246, 0.3),
+        0 0 60px rgba(59, 130, 246, 0.1),
+        inset 0 0 20px rgba(59, 130, 246, 0.1);
+    }
+
+    .product-card:hover .glow-3d {
+      box-shadow:
+        0 0 30px rgba(59, 130, 246, 0.5),
+        0 0 80px rgba(59, 130, 246, 0.2),
+        inset 0 0 30px rgba(59, 130, 246, 0.15);
+    }
+
+    /* Timeline CSS overrides for blue theme */
+    .cd-timeline {
+      background: transparent !important;
+      color: #E2E8F0 !important;
+    }
+
+    .cd-timeline__container::before {
+      background: linear-gradient(to bottom, #1B5E20, #2E7D32, #1B5E20) !important;
+      width: 6px !important;
+      box-shadow: 0 0 15px rgba(255, 255, 0, 0.4);
+    }
+
+    .cd-timeline__img {
+      box-shadow: 0 0 0 6px rgba(255, 255, 0, 0.2), inset 0 2px 0 rgba(0, 0, 0, 0.08), 0 3px 0 4px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    .cd-timeline__content {
+      box-shadow: 0 8px 25px rgba(255, 255, 0, 0.15) !important;
+    }
+
+    .cd-timeline__content::before {
+      border-right-color: rgba(10, 15, 28, 0.9) !important;
+    }
+
+    @media (min-width: 64rem) {
+      .cd-timeline__block:nth-child(odd) .cd-timeline__content::before {
+        border-left-color: rgba(10, 15, 28, 0.9) !important;
+        border-right-color: transparent !important;
+      }
+    }
+
+    .cd-timeline__date {
+      color: #FFEB3B !important;
+      font-weight: 500 !important;
+    }
+
+    ol[class*="border-s-2"] {
+      border-image: linear-gradient(to bottom, #1B5E20 0%, #2E7D32 50%, #1B5E20 100%) 1;
+      border-left: 2px solid;
+      border-image-slice: 1;
+    }
+
+    ol[class*="border-s-2"]::before {
+      content: '';
+      position: absolute;
+      left: -1px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(27, 94, 32, 0.8) 0%, rgba(46, 125, 50, 0.9) 50%, rgba(27, 94, 32, 0.3) 100%);
+      box-shadow: 0 0 10px rgba(27, 94, 32, 0.4);
+    }
+  </style>
+  <title>Bock Institute</title>
+</head>
+
+<body class="font-poppins m-0 min-h-screen overflow-x-hidden">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-primary/80 backdrop-blur-xl border-b border-accent/20">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo and Title -->
+        <div class="flex items-center gap-3">
+          <div class="relative flex-shrink-0">
+            <img src="image/logo.png" alt="Bock Institute" class="w-10 h-10 filter drop-shadow-lg">
+            <div class="absolute -inset-1 bg-gradient-to-r from-accent to-electric rounded-full opacity-30 blur-sm">
+            </div>
+          </div>
+          <span class="text-xl font-bold text-white whitespace-nowrap">Bock Institute</span>
+        </div>
+        <!-- Hamburger for mobile -->
+        <button id="nav-toggle"
+          class="lg:hidden block text-white focus:outline-none p-2 rounded-md hover:bg-accent/20 transition"
+          aria-label="Open menu">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <!-- Desktop Nav -->
+        <div id="nav-menu" class="hidden lg:flex flex-row items-center gap-6">
+          <a href="#products"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium px-2 py-1 rounded">Products</a>
+          <a href="#work"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium px-2 py-1 rounded">Work
+            at Bock</a>
+          <a href="https://bockbharath.com/"
+            class="bg-gradient-to-r from-secondary to-accent px-4 py-2 rounded-lg text-white text-sm font-medium hover:shadow-lg hover:shadow-accent/25 transition-all duration-300">Back
+            to Bock</a>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Nav Overlay -->
+    <div id="nav-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity duration-300"></div>
+    <div id="nav-mobile-menu"
+      class="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-xl border-b border-accent/20 shadow-lg px-6 py-6 flex flex-col gap-4 items-center w-full transition-transform duration-300 -translate-y-full lg:hidden">
+      <a href="#products"
+        class="block w-full text-center text-gray-300 hover:text-white transition-colors duration-200 text-base font-medium py-3">Products</a>
+      <div class="border-t border-accent/20 w-full"></div>
+      <a href="#work"
+        class="block w-full text-center text-gray-300 hover:text-white transition-colors duration-200 text-base font-medium py-3">Work
+        at Bock</a>
+      <div class="border-t border-accent/20 w-full"></div>
+      <a href="https://bockbharath.com/"
+        class="block w-full text-center bg-gradient-to-r from-secondary to-accent px-4 py-3 rounded-lg text-white text-base font-medium hover:shadow-lg hover:shadow-accent/25 transition-all duration-300">Back
+        to Bock</a>
+    </div>
+  </nav>
+  <script>
+    // Mobile nav toggle with backdrop and smooth transition
+    document.addEventListener('DOMContentLoaded', function () {
+      var navToggle = document.getElementById('nav-toggle');
+      var navMenu = document.getElementById('nav-menu');
+      var navMobileMenu = document.getElementById('nav-mobile-menu');
+      var navBackdrop = document.getElementById('nav-backdrop');
+      function openMenu() {
+        navMobileMenu.classList.remove('-translate-y-full');
+        navMobileMenu.classList.add('translate-y-0');
+        navBackdrop.classList.remove('hidden');
+        navBackdrop.classList.add('opacity-100');
+      }
+      function closeMenu() {
+        navMobileMenu.classList.add('-translate-y-full');
+        navMobileMenu.classList.remove('translate-y-0');
+        navBackdrop.classList.add('hidden');
+        navBackdrop.classList.remove('opacity-100');
+      }
+      navToggle.addEventListener('click', function () {
+        if (navMobileMenu.classList.contains('-translate-y-full')) {
+          openMenu();
+        } else {
+          closeMenu();
+        }
+      });
+      navBackdrop.addEventListener('click', closeMenu);
+      Array.from(navMobileMenu.querySelectorAll('a')).forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+    });
+  </script>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-midnight to-primary-dark"></div>
+      <div class="absolute top-20 left-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-electric/5 rounded-full blur-3xl">
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div class="text-center lg:text-left">
+          <div class="mb-6">
+            <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              Bock
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-electric">
+                Institute
+              </span>
+            </h1>
+            <div class="mb-4 opacity-80">
+              <p class="text-green-400 font-handwritten text-lg sm:text-xl italic">"Aiming for Excellence!"
+              </p>
+            </div>
+          </div>
+
+          <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-2xl">
+            At Bock Health, we are revolutionizing the healthcare landscape by the introduction of Automated Hospitals. Imagine a world where you walk into hospitals where no human intervention is there (including the Doctors). Everything will be replaced by AI and the whole hospital will be automated.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <a href="Copy of Bock Company Handbook (Version 1.3).pdf" download
+              class="group relative px-8 py-4 bg-gradient-to-r from-secondary to-accent text-white font-semibold rounded-xl hover:shadow-2xl hover:shadow-accent/25 transition-all duration-300 transform hover:-translate-y-1">
+              <span class="relative z-10">Company Handbook</span>
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-accent to-electric opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300">
+              </div>
+            </a>
+            <a href="#work"
+              class="px-8 py-4 border border-accent/40 text-white font-semibold rounded-xl hover:bg-accent/10 transition-all duration-300">
+              View Timeline
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex justify-center space-x-6 mt-8">
+            <a href="https://www.instagram.com/bockhealthbharath" class="text-white/60 hover:text-secondary transition-colors text-2xl">
+              <i class="ri-instagram-line"></i>
+            </a>
+            <a href="https://www.x.com/bockHealthBH" class="text-white/60 hover:text-secondary transition-colors text-2xl">
+              <i class="ri-twitter-fill"></i>
+            </a>
+            <a href="https://www.youtube.com/@bockhealthbharath" class="text-white/60 hover:text-secondary transition-colors text-2xl">
+              <i class="ri-youtube-fill"></i>
+            </a>
+          </div>
+        </div>
+
+        <!--  Visual -->
+        <div class="relative flex justify-center lg:justify-end">
+          <div class="relative">
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-accent/20 to-electric/20 rounded-full blur-3xl scale-150">
+            </div>
+            <img src="image/temple.png" alt="Bock"
+              class="relative z-10 w-150 h-auto max-w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modern Gallery Section -->
+  <section id="gallery" class="gallery-section py-16 sm:py-20 lg:py-24 relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-gradient-to-b from-primary-dark via-midnight to-primary-dark"></div>
+    <div class="absolute top-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-80 h-80 bg-electric/5 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+       
+        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+          Institute
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-electric">
+            Missions
+          </span>
+        </h2>
+         <div class="mt-6 max-w-2xl mx-auto">
+          <p class="text-gray-400 text-sm sm:text-base italic font-handwritten">
+          Explore our cutting-edge  technology and sustainable solutions
+          </p>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"> 
+        <!-- Gallery Item 1 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img1.jpg" alt="Space Mission 1"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">Satellite Launch</h3>
+            <p class="text-gray-300 text-sm">Successful deployment of communication satellite in low Earth orbit.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2024</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">LEO</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img2.jpg" alt="Space Mission 2"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">Rocket Testing</h3>
+            <p class="text-gray-300 text-sm">Advanced propulsion system testing for next-generation spacecraft.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2024</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">Testing</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img3.jpg" alt="Space Mission 3"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">Space Station</h3>
+            <p class="text-gray-300 text-sm">International collaboration for orbital research facility development.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2025</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">ISS</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img4.jpg" alt="Space Mission 4"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">Mars Mission</h3>
+            <p class="text-gray-300 text-sm">Preparatory research for human Mars exploration and colonization.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2025</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">Mars</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img5.jpg" alt="Space Mission 5"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">Deep Space</h3>
+            <p class="text-gray-300 text-sm">Long-range communication systems for deep space exploration.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2024</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">Deep Space</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div
+          class="gallery-item group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark/50 to-midnight/50 backdrop-blur-sm border border-accent/20 hover:border-accent/40 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2">
+          <div class="aspect-square overflow-hidden">
+            <img src="image/img6.jpg" alt="Space Mission 6"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+            <h3 class="text-white font-bold text-lg mb-2">AI Navigation</h3>
+            <p class="text-gray-300 text-sm">Machine learning systems for autonomous spacecraft navigation.</p>
+            <div class="mt-4 flex items-center gap-2">
+              <span class="px-3 py-1 bg-accent/20 text-electric text-xs rounded-full">2024</span>
+              <span class="px-3 py-1 bg-secondary/20 text-secondary text-xs rounded-full">AI</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <i class="ri-eye-line text-white text-lg"></i>
+            </div>
+          </div>
+        </div> 
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-primary to-primary-dark"></div>
+    <div class="absolute top-10 left-20 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-20 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span
+          class="inline-block px-4 py-2 bg-accent/10 border border-accent/30 rounded-full text-electric text-sm font-medium mb-4">
+          Institute Products
+        </span>
+        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+          Our Institute
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-electric">
+            Products
+          </span>
+        </h2>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12 max-w-5xl mx-auto products-grid">
+        <!-- Product -->
+        <a href="product-details.html?product=science" class="product-card group block">
+          <div class="product-inner glass-effect glow-3d rounded-2xl p-6 h-full">
+            <div class="product-icon float-3d text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto bg-gradient-to-r from-accent to-electric rounded-xl flex items-center justify-center mb-4">
+                <i class="ri-dna-line text-2xl text-white"></i>
+              </div>
+              <div class="w-12 h-1 bg-gradient-to-r from-accent to-electric rounded-full mx-auto opacity-60"></div>
+            </div>
+            <div class="product-content">
+              <h3 class="text-xl font-bold text-white mb-3 glow-text">Science and RND</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Compact nanosatellite platform designed for research missions and educational purposes. Features
+                advanced miniaturized systems for space exploration.
+              </p>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-electric text-xs font-medium">Nanosatellite</span>
+
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 2 -->
+        <a href="product-details.html?product=text" class="product-card group block">
+          <div class="product-inner glass-effect glow-3d rounded-2xl p-6 h-full">
+            <div class="product-icon float-3d text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto bg-gradient-to-r from-accent to-electric rounded-xl flex items-center justify-center mb-4">
+                <i class="ri-file-paper-2-line text-2xl text-white"></i>
+              </div>
+              <div class="w-12 h-1 bg-gradient-to-r from-accent to-electric rounded-full mx-auto opacity-60"></div>
+            </div>
+            <div class="product-content">
+              <h3 class="text-xl font-bold text-white mb-3 glow-text">Ancient Indian Text</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Mid-range satellite system with enhanced communication capabilities and scientific instrumentation for
+                comprehensive space missions.
+              </p>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-electric text-xs font-medium">Communication Satellite</span>
+
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 3 -->
+        <a href="product-details.html?product=temples" class="product-card group block">
+          <div class="product-inner glass-effect glow-3d rounded-2xl p-6 h-full">
+            <div class="product-icon float-3d text-center mb-6">
+              <div
+                class="w-16 h-16 mx-auto bg-gradient-to-r from-accent to-electric rounded-xl flex items-center justify-center mb-4">
+                <i class="ri-government-line text-2xl text-white"></i>
+              </div>
+              <div class="w-12 h-1 bg-gradient-to-r from-accent to-electric rounded-full mx-auto opacity-60"></div>
+            </div>
+            <div class="product-content">
+              <h3 class="text-xl font-bold text-white mb-3 glow-text">Ancient Indian Temples</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Large-scale satellite platform with advanced propulsion systems and deep space exploration capabilities
+                for ambitious missions.
+              </p>
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-electric text-xs font-medium">Deep Space Explorer</span>
+
+              </div>
+            </div>
+          </div>
+        </a>
+        
+        
+      </div>
+
+      
+    </div>
+  </section>
+
+  <!--  Roadmap -->
+  <section id="work" class="relative py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 md:px-6">
+      <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white font-display">Institute Roadmap</h2>
+        <p class="mt-2 sm:mt-3 text-base sm:text-lg text-white/70">A clear sequence of milestones guiding our journey to
+          the stars.</p>
+      </div>
+
+      <!-- Enhanced vertical timeline with space design -->
+      <ol class="relative mt-8 sm:mt-10 md:mt-12 max-w-4xl mx-auto border-s-2 border-yellow-600/50">
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 0 — Training/Internship</h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Space technology fundamentals, team setup and
+                  research foundation.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 1 — Satellite Design &
+                  Development</h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Design and build advanced satellite systems and space
+                  vehicles.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 2 — Build Space Technology MVP
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Prototype development and space technology testing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 3 — Virtual Space Facility</h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Digital twin and space mission simulation in
+                  Omniverse.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-white/20 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 4/5 — Funding → Space
+                  Manufacturing</h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Scale-up space operations and build manufacturing
+                  facilities.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 6 — Space Vehicle Production
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">First 500 space vehicles will be manufactured (20
+                  vehicles will be launched in the first round).</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 7
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1"> Enter details about Phase 7.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 8
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1"> Enter details about Phase 8.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 9 
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1"> Enter details about Phase 9.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 10 
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Enter details about Phase 10.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 11 
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Enter details about Phase 11.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 12 
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Enter details about Phase 12.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative ps-6 sm:ps-8 md:ps-10 py-4 sm:py-5 md:py-6 group hover:ps-8 sm:hover:ps-10 md:hover:ps-12 transition-all duration-300">
+          <div
+            class="bg-gradient-to-r from-white/5 to-transparent rounded-lg p-3 sm:p-4 backdrop-blur-sm border border-white/10 group-hover:border-secondary/30 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+              <div class="flex-1">
+                <h4 class="text-white font-bold text-base sm:text-lg font-display">Phase 13
+                </h4>
+                <p class="text-white/70 text-sm sm:text-base mt-1">Enter details about Phase 13.</p>
+              </div>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+
+      <div class="mt-6 sm:mt-8 h-px w-full bg-gradient-to-r from-transparent via-secondary/40 to-transparent"></div>
+    </div>
+  </section>
+
+  
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Gallery animation on scroll
+    (function () {
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      function animateGallery() {
+        galleryItems.forEach((item, index) => {
+          const rect = item.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight - 100;
+
+          if (isVisible) {
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'translateY(0)';
+            }, index * 100);
+          }
+        });
+      }
+
+      // Initial setup
+      galleryItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px)';
+        item.style.transition = 'all 0.6s ease-out';
+      });
+
+      // Animate on load and scroll
+      window.addEventListener('load', animateGallery);
+      window.addEventListener('scroll', animateGallery);
+    })();
+    // Update scroll progress bar
+    window.addEventListener('scroll', function () {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      const progressBar = document.getElementById('scroll-progress');
+
+      if (progressBar) {
+        progressBar.style.width = scrollPercent + '%';
+      }
+    });
+
+    // Space Roadmap moving dot synced to scroll
+    (function () {
+      const roadSection = document.getElementById('work');
+      if (!roadSection) return;
+      const list = roadSection.querySelector('ol');
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll('li'));
+      if (!items.length) return;
+
+      const cursor = document.createElement('span');
+      cursor.id = 'roadmapCursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      cursor.style.position = 'absolute';
+      cursor.style.left = '-12px';
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursor.style.borderRadius = '9999px';
+      cursor.style.background = '#1B5E20';
+      cursor.style.boxShadow = '0 0 18px rgba(27, 94, 32, 0.55)';
+      cursor.style.transition = 'top 360ms cubic-bezier(.22,.61,.36,1)';
+      cursor.style.top = '0px';
+      cursor.style.zIndex = '1';
+      list.appendChild(cursor);
+
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      function updateCursor() {
+        const vpCenter = window.scrollY + window.innerHeight / 2;
+        const listRect = list.getBoundingClientRect();
+        const listTop = window.scrollY + listRect.top;
+        const listBottom = window.scrollY + listRect.bottom;
+        const listHeight = Math.max(1, listBottom - listTop);
+        // find closest item center
+        let closestI = 0, closestD = Infinity, closestCenter = listTop;
+        items.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const c = window.scrollY + r.top + r.height / 2;
+          const d = Math.abs(c - vpCenter);
+          if (d < closestD) { closestD = d; closestI = items.indexOf(el); closestCenter = c; }
+        });
+        // position relative to list
+        const pos = clamp((closestCenter - listTop) / listHeight, 0, 1);
+        const y = pos * listRect.height; // pixels inside list
+        cursor.style.top = `${y - 10}px`;
+      }
+
+      window.addEventListener('scroll', updateCursor, { passive: true });
+      window.addEventListener('resize', updateCursor);
+      updateCursor();
+    })();
+  </script>
+  <div id="footer"></div>
+    <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+      });
+    
+    </script>
+</body>
+
+</html>

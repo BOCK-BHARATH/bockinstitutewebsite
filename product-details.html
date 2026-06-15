@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Bock Institute</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+  <link rel="icon" type="image/svg+xml" href="image/logo.png" />
+  <link rel="icon" type="image/x-icon" href="image/logo.png" />
+  <link rel="apple-touch-icon" href="image/logo.png" />
+   <meta name="theme-color" content="#1B5E20" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0A0F1C',
+            'primary-dark': '#060B15',
+            'secondary': '#1B5E20',
+            'accent': '#2E7D32',
+            'electric': '#4CAF50',
+            'navy': '#1E293B',
+            'midnight': '#0F172A',
+            'slate': '#334155',
+            'azure': '#FFFF00',
+            'bock-institute': '#1B5E20'
+          },
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif']
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-blue': 'pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.8s ease-out'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' }
+            },
+            'pulse-blue': {
+              '0%, 100%': { opacity: 1 },
+              '50%': { opacity: .5 }
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(50px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+        .glow-text {
+            text-shadow: 0 0 20px rgba(27, 94, 32, 0.5);
+        }    .glass-effect {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #1B5E20, transparent);
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-primary via-primary-dark to-black min-h-screen text-white">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <img src="image/logo.png" alt="Bock Institute" class="w-8 h-8">
+          <span class="text-xl font-bold text-white">Bock Institute</span>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium px-2 py-1 rounded">Home</a>
+          <a href="index.html#products"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium px-2 py-1 rounded">Products</a>
+          <a href="index.html#work"
+            class="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium px-2 py-1 rounded">Roadmap</a>
+          <a href="https://bockbharath.com/internship.html"
+            class="bg-secondary hover:bg-secondary/80 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 text-sm">Join
+            Us</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="lg:hidden text-white">
+          <i class="ri-menu-line text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu"
+        class="hidden lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-md border-b border-white/10">
+        <div class="px-4 py-6 space-y-4">
+          <a href="index.html"
+            class="block w-full text-center text-gray-300 hover:text-white transition-colors duration-200 text-base font-medium py-3">Home</a>
+          <a href="index.html#products"
+            class="block w-full text-center text-gray-300 hover:text-white transition-colors duration-200 text-base font-medium py-3">Products</a>
+          <a href="index.html#work"
+            class="block w-full text-center text-gray-300 hover:text-white transition-colors duration-200 text-base font-medium py-3">Roadmap</a>
+          <a href="https://bockbharath.com/internship.html"
+            class="block w-full text-center bg-secondary hover:bg-secondary/80 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 text-base mx-4">Join
+            Us</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-16">
+    <!-- Hero Section -->
+    <section class="relative py-20 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-black to-primary-dark"></div>
+      <div class="absolute top-10 left-20 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div
+          class="inline-flex items-center gap-3 px-4 py-2 bg-secondary/20 rounded-full border border-secondary/30 mb-8">
+          <i class="ri-arrow-left-line text-electric"></i>
+          <a href="index.html" class="text-electric font-medium hover:text-accent transition-colors">Back to Home</a>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 glow-text animate-fade-in"
+          id="product-title">
+          Loading...
+        </h1>
+        <p class="text-xl text-gray-300 max-w-4xl mx-auto mb-12 animate-slide-up" id="product-description">
+          Loading product details...
+        </p>
+
+        <div class="section-divider"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Content Sections -->
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Loading Indicator -->
+        <div id="loading" class="text-center py-20">
+          <div class="inline-block w-8 h-8 border-4 border-secondary border-r-transparent rounded-full animate-spin">
+          </div>
+          <p class="mt-4 text-gray-400">Loading product information...</p>
+        </div>
+
+        <!-- Content Container -->
+        <div id="product-content" class="hidden space-y-20">
+          <!-- Content sections will be dynamically generated here -->
+        </div>
+
+        <!-- Benefits Grid -->
+        <div class="mt-20">
+          <h3 class="text-3xl font-bold text-center text-white mb-12">Why Choose Our Institute Technology?</h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-test-tube-fill text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Scientific Precision</h4>
+              <p class="text-gray-400 text-sm">Designed to carry large payloads of bombs to thousands of kilometers away.</p>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-atom-line text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Cosmic Symbolism</h4>
+              <p class="text-gray-400 text-sm">Understands and responds in human-like conversational language.</p>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-government-line text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Architectural Marvels</h4>
+              <p class="text-gray-400 text-sm">Gets smarter with every conversation through machine learning.</p>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-global-line text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Global Connectivity</h4>
+              <p class="text-gray-400 text-sm">Worldwide communication and data transmission capabilities.</p>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-brain-2-fill text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Immense Knowledge</h4>
+              <p class="text-gray-400 text-sm">Independently navigates complex environments using real-time sensor data.</p>
+            </div>
+
+            <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-ancient-pavilion-fill text-2xl text-electric"></i>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">Living History</h4>
+              <p class="text-gray-400 text-sm">Continuously refines decisions and movements without manual reprogramming.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <!-- Include Product Data -->
+  <script src="assets/js/product-data.js"></script>
+
+  <!-- Page Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Debug: Check if productData is loaded
+      console.log('Product data loaded:', typeof productData !== 'undefined');
+      console.log('Product data:', productData);
+
+      // Get product ID from URL parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('product');
+
+      console.log('Product ID from URL:', productId);
+
+      if (!productId || !productData[productId]) {
+        console.error('Product not found:', productId);
+        document.getElementById('loading').innerHTML = '<p class="text-yellow-400">Product not found</p>';
+        return;
+      }
+
+      const product = productData[productId];
+      console.log('Loading product:', product);
+      const metadata = product.metadata || product;
+      const contentSections = product.contentSections || [];
+      document.getElementById('product-title').textContent = metadata.name;
+      document.getElementById('product-description').textContent = metadata.description;
+      const contentContainer = document.getElementById('product-content');
+      const sections = contentSections;
+
+      sections.forEach((section, index) => {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'glass-effect rounded-2xl p-8 hover:scale-105 transition-transform duration-300';
+
+        if (section.type === 'content-image') {
+          sectionDiv.innerHTML = `
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4">${section.title}</h3>
+                                <p class="text-gray-300 leading-relaxed">${section.content}</p>
+                            </div>
+                            <div class="relative">
+                                <img src="${section.image}" alt="${section.title}" class="w-full h-64 object-cover rounded-lg">
+                                
+                            </div>
+                        </div>
+                    `;
+        } else if (section.type === 'content-video') {
+          sectionDiv.innerHTML = `
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div class="relative">
+                                <iframe src="${section.video}" class="w-full h-64 rounded-lg" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4">${section.title}</h3>
+                                <p class="text-gray-300 leading-relaxed">${section.content}</p>
+                            </div>
+                        </div>
+                    `;
+        } else if (section.type === 'content-document') {
+          sectionDiv.innerHTML = `
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4">${section.title}</h3>
+                                <p class="text-gray-300 leading-relaxed mb-6">${section.content}</p>
+                                <a href="${section.document}" download class="inline-flex items-center px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/80 transition-colors">
+                                    <i class="ri-download-line mr-2"></i>
+                                    Download Documentation
+                                </a>
+                            </div>
+                            <div class="flex items-center justify-center h-64 bg-secondary/10 rounded-lg border-2 border-dashed border-secondary/30">
+                                <div class="text-center">
+                                    <i class="ri-file-pdf-line text-4xl text-electric mb-4"></i>
+                                    <p class="text-gray-400">Technical Documentation</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+        } else {
+          sectionDiv.innerHTML = `
+                        <div class="text-center max-w-4xl mx-auto">
+                            <h3 class="text-2xl font-bold text-white mb-6">${section.title}</h3>
+                            <p class="text-gray-300 leading-relaxed text-lg">${section.content}</p>
+                        </div>
+                    `;
+        }
+
+        contentContainer.appendChild(sectionDiv);
+
+        if (index < sections.length - 1) {
+          const divider = document.createElement('div');
+          divider.className = 'section-divider';
+          contentContainer.appendChild(divider);
+        }
+      });
+
+      // Hide loading and show content
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('product-content').classList.remove('hidden');
+    });
+
+    // Mobile Menu Toggle
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+  </script>
+  <div id="footer"></div>
+    <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+      });
+    
+    </script>
+</body>
+
+</html>
